@@ -9,14 +9,13 @@
      * Mapper class for page revisions, stored in table `revisions`
      *
      * @author Gregor Kofler
-     * @version 0.6.1 2026-05-03
+     * @version 0.6.2 2026-11-11
      *
      * @todo retrieve and save locale
      * @todo attribute sanitation
      */
     class Revision
     {
-
         /**
          * @var array[vxWeb\Orm\Revision]
          */
@@ -30,7 +29,7 @@
          * primary key of record
          * @var int|null
          */
-        private ?int $id;
+        private ?int $id = null;
 
         /**
          * parent page object
@@ -42,7 +41,7 @@
          * user id which authored/updated this revision
          * @var int|null
          */
-        private ?int $authorId;
+        private ?int $authorId = null;
 
         /**
          * locale of template
@@ -53,38 +52,38 @@
         /**
          * @var \DateTime|null
          */
-        private ?\DateTime $lastUpdated;
+        private ?\DateTime $lastUpdated = null;
 
         /**
          * @var \DateTime|null
          */
-        private ?\DateTime $firstCreated;
+        private ?\DateTime $firstCreated = null;
 
         /**
          * flag which indicates whether the revision is currently active
          * @var bool|null
          */
-        private ?bool $active;
+        private ?bool $active = null;
 
         /**
          * @var string|null
          */
-        private ?string $title;
+        private ?string $title = null;
 
         /**
          * @var string|null
          */
-        private ?string $keywords;
+        private ?string $keywords = null;
 
         /**
          * @var string|null
          */
-        private ?string $description;
+        private ?string $description = null;
 
         /**
          * @var string|null
          */
-        private ?string $markup;
+        private ?string $markup = null;
 
         /**
          * @var array
