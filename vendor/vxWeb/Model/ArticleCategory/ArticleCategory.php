@@ -19,7 +19,7 @@
      * Mapper class for articlecategories, stored in table `articlecategories`
      *
      * @author Gregor Kofler
-     * @version 0.7.1 2026-05-03
+     * @version 0.7.2 2026-12-09
      */
     class ArticleCategory
     {
@@ -49,7 +49,7 @@
          *
          * @var string|null
          */
-        private ?string $alias;
+        private ?string $alias = null;
 
         /**
          * nesting information of category
@@ -61,25 +61,18 @@
         private ?int $level, $l, $r;
 
         /**
-         * the descriptive title of the category
-         *
-         * @var string
-         */
-        private string $title;
-
-        /**
          * an optional value, which can be used for sorting
          *
          * @var int|null
          */
-        private ?int $customSort;
+        private ?int $customSort = null;
 
         /**
          * articles belonging to the category
          *
          * @var null|Article[]
          */
-        private ?array $articles;
+        private ?array $articles = null;
 
         /**
          * the parent category
@@ -96,10 +89,12 @@
          * @param string $title
          * @param ArticleCategory|null $parentCategory
          */
-        public function __construct(string $title, ?self $parentCategory = null)
+        public function __construct(/**
+         * the descriptive title of the category
+         */
+        private string $title, ?self $parentCategory = null)
         {
             $this->parentCategory = $parentCategory;
-            $this->title = $title;
         }
 
         public function __destruct()
@@ -203,9 +198,7 @@
          */
         public function getArticles(): array
         {
-            if (is_null($this->articles)) {
-                $this->articles = Article::getArticlesForCategory($this);
-            }
+            $this->articles ??= Article::getArticlesForCategory($this);
             return $this->articles;
         }
 

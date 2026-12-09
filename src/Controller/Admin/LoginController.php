@@ -65,7 +65,7 @@ class LoginController extends Controller
 
             // log last login timestamp
 
-            $app->getVxPDO()->updateRecord('admin', ['username' => $admin->getUsername()], ['last_login' => (new DateTime())->format('Y-m-d H:i:s')]);
+            $app->getVxPDO()->updateRecord('admin', ['username' => $admin->getUsername()], ['last_login' => new DateTime()->format('Y-m-d H:i:s')]);
 
             return new JsonResponse([
                 'bearerToken' => JWTSession::createToken(),

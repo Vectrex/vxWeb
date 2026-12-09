@@ -25,12 +25,12 @@
      *
      * @author Gregor Kofler
      *
-     * @version 1.8.0 2026-01-27
+     * @version 1.8.1 2026-12-09
      *
      * @todo merge rename() with commit()
      * @todo allow update of createdBy user
      */
-    class MetaFile implements PublisherInterface
+    class MetaFile implements PublisherInterface, \Stringable
     {
         /**
          * retrieved instances accessible by their id
@@ -349,7 +349,7 @@
             $this->isObscured = $this->data['file'] !== $this->filesystemFile->getFilename();
         }
 
-        public function __toString()
+        public function __toString(): string
         {
             return $this->getPath();
         }

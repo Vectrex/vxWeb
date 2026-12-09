@@ -35,7 +35,7 @@ class SetPasswordController extends Controller
             return new JsonResponse(['success' => false, 'message' => 'Ungültiger Code.']);
         }
         $pdo->updateRecord('admin', $row['adminid'], [
-            'pwd' => (new PasswordEncrypter())->hashPassword($pwd),
+            'pwd' => new PasswordEncrypter()->hashPassword($pwd),
             'temporary_hash' => null
         ]);
         return new JsonResponse(['success' => true, 'message' => 'Passwort aktualisiert.']);

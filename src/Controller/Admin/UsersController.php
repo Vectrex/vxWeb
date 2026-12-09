@@ -49,7 +49,7 @@ class UsersController extends Controller
             $pdo->quoteIdentifier('key'),
             $pdo->quoteIdentifier('admin')
         ));
-        array_walk($users, callback: static function(&$user) {
+        array_walk($users, callback: static function(&$user): void {
            if ($user['misc_data']) {
                $user['misc'] = json_decode($user['misc_data']);
            }
@@ -134,7 +134,7 @@ class UsersController extends Controller
             if ($v['new_PWD'] !== $v['new_PWD_verify']) {
                 $form->setError('new_PWD_verify', null, 'Passwörter stimmen nicht überein.');
             } else {
-                $v['pwd'] = (new PasswordEncrypter())->hashPassword($v['new_PWD']);
+                $v['pwd'] = new PasswordEncrypter()->hashPassword($v['new_PWD']);
             }
         }
 

@@ -33,9 +33,7 @@ class ProfileController extends Controller
 
         $notifications = array_filter(
             Notification::getAvailableNotifications($admin->getRoles()[0]->getRoleName()),
-            static function ($notification) {
-                return !$notification->not_displayed;
-            }
+            static fn($notification) => !$notification->not_displayed
         );
 
         $notified = [];
@@ -106,7 +104,7 @@ class ProfileController extends Controller
             if ($v['new_PWD'] !== $v['new_PWD_verify']) {
                 $form->setError('new_PWD_verify', null, 'Passwörter stimmen nicht überein.');
             } else {
-                $v['pwd'] = (new PasswordEncrypter())->hashPassword($v['new_PWD']);
+                $v['pwd'] = new PasswordEncrypter()->hashPassword($v['new_PWD']);
             }
         }
 

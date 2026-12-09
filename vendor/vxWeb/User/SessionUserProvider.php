@@ -25,7 +25,7 @@ use vxPHP\User\SimpleSessionUserProvider;
  * session after initialization
  *
  * @author Gregor Kofler, info@gregorkofler.com
- * @version 0.5.4, 2026-04-12
+ * @version 0.5.5, 2026-12-09
  *
  */
 class SessionUserProvider extends SimpleSessionUserProvider
@@ -33,7 +33,7 @@ class SessionUserProvider extends SimpleSessionUserProvider
     /**
      * @var DatabaseInterface
      */
-    private DatabaseInterface $vxPDO;
+    private readonly DatabaseInterface $vxPDO;
 
     /**
      * constructor

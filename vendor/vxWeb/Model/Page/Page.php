@@ -12,7 +12,7 @@
      * Mapper class to handle revisioned pages, stored in table `pages`
      *
      * @author Gregor Kofler
-     * @version 0.5.0 2026-01-28
+     * @version 0.5.1 2026-12-09
      *
      * @todo creation of new pages (several setters are superfluous ATM)
      */
@@ -35,22 +35,22 @@
         /**
          * @var null|int
          */
-        private ?int $id;
+        private ?int $id = null;
 
         /**
          * @var null|string
          */
-        private ?string $alias;
+        private ?string $alias = null;
 
         /**
          * @var null|string
          */
-        private ?string $title;
+        private ?string $title = null;
 
         /**
          * @var null|string
          */
-        private ?string $keywords;
+        private ?string $keywords = null;
 
         /**
          * @var string
@@ -241,13 +241,7 @@
                 usort($revisions, static function (Revision $a, Revision $b) {
                     $tsa = $a->getFirstCreated()->format('U');
                     $tsb = $b->getFirstCreated()->format('U');
-                    if ($tsa === $tsb) {
-                        return 0;
-                    }
-
-                    // sort descending
-
-                    return $tsa < $tsb ? 1 : -1;
+                    return $tsb <=> $tsa;
                 });
 
                 return $revisions[0];
@@ -274,13 +268,7 @@
                 usort($revisions, static function (Revision $a, Revision $b) {
                     $tsa = $a->getFirstCreated()->format('U');
                     $tsb = $b->getFirstCreated()->format('U');
-                    if ($tsa === $tsb) {
-                        return 0;
-                    }
-
-                    // sort ascending
-
-                    return $tsa > $tsb ? 1 : -1;
+                    return $tsa <=> $tsb;
                 });
 
                 return $revisions[0];

@@ -1,44 +1,43 @@
 {
-	"authors": [
-		{
-			"name": "Gregor Kofler",
-			"email": "office@gregorkofler.com"
-		}
-	],
-	"autoload": {
-		"psr-4": {
-			"App\\": "src",
-			"vxWeb\\": "vendor/vxWeb"
-		}
-	},
-	"description": "vxWeb skeleton web application",
-	"homepage": "https://github.com/Vectrex/vxWeb",
-	"keywords": [],
-	"license": "MIT",
-	"name": "vectrex/vxweb",
-	"require": {
-		"php": ">=8.4.0",
-		"ext-pdo": "*",
-		"ext-zip": "*",
-		"ext-gd": "*",
-		"ext-dom": "*",
-		"ext-json": "*",
-		"ext-curl": "*",
-		"ext-mbstring": "*",
-		"vectrex/vxphp": "dev-master",
-		"firebase/php-jwt": "^v7.3.0",
-		"ivopetkov/html5-dom-document-php": "^v2.11.0"
-    },
-	"require-dev": {
-		"roave/security-advisories": "dev-master"
-	},
-	"scripts": {
-		"post-install-cmd": [
-		],
-		"post-create-project-cmd": [
-		],
-		"post-update-cmd": [
-		]
-	},
-	"type": "project"
+  "authors": [
+    {
+      "name": "Gregor Kofler",
+      "email": "office@gregorkofler.com"
+    }
+  ],
+  "autoload": {
+    "psr-4": {
+      "App\\": "src",
+      "vxWeb\\": "vendor/vxWeb"
+    }
+  },
+  "description": "vxWeb skeleton web application",
+  "homepage": "https://github.com/Vectrex/vxWeb",
+  "keywords": [],
+  "license": "MIT",
+  "name": "vectrex/vxweb",
+  "require": {
+    "php": ">=8.4.0",
+    "ext-pdo": "*",
+    "ext-zip": "*",
+    "ext-gd": "*",
+    "ext-dom": "*",
+    "ext-curl": "*",
+    "ext-mbstring": "*",
+    "vectrex/vxphp": "dev-master",
+    "firebase/php-jwt": "^v7.3.0",
+    "ivopetkov/html5-dom-document-php": "v2.11.0"
+  },
+  "require-dev": {
+    "rector/rector": "^2.9.4"
+  },
+  "scripts": {
+    "post-install-cmd": [
+    ],
+    "post-create-project-cmd": [
+    ],
+    "post-update-cmd": [
+    ]
+  },
+  "type": "project"
 }

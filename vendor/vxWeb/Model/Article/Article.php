@@ -21,9 +21,9 @@
      * Mapper class for articles, stored in table articles
      *
      * @author Gregor Kofler
-     * @version 1.3.1 2026-06-14
+     * @version 1.3.2 2026-12-09
      */
-    class Article implements PublisherInterface
+    class Article implements PublisherInterface, \Stringable
     {
         /**
          * cached instances identified by their id
@@ -233,7 +233,7 @@
             $this->headline = 'Copy: ' . $this->headline;
         }
 
-        public function __toString()
+        public function __toString(): string
         {
             return $this->alias ?? '';
         }
@@ -575,9 +575,7 @@
          */
         public function setCreatedById(int $userId): self
         {
-            if (is_null($this->createdById)) {
-                $this->createdById = $userId ?: null;
-            }
+            $this->createdById ??= $userId ?: null;
             return $this;
         }
 
@@ -850,9 +848,7 @@
             if ($includeHidden) {
                 return array_column($this->linkedFiles, 'file');
             }
-            return array_column(array_filter($this->linkedFiles, static function ($item) {
-                return empty($item['rel']['hidden']);
-            }), 'file');
+            return array_column(array_filter($this->linkedFiles, static fn($item) => empty($item['rel']['hidden'])), 'file');
         }
 
         /**
@@ -910,13 +906,9 @@
             // mimetype relies on database entry to speed up execution
 
             if ($includeHidden) {
-                return array_column(array_filter($this->linkedFiles, static function ($item) {
-                    return $item['file']->isWebImage();
-                }), 'file');
+                return array_column(array_filter($this->linkedFiles, static fn($item) => $item['file']->isWebImage()), 'file');
             }
-            return array_column(array_filter($this->linkedFiles, static function ($item) {
-                return empty($item['rel']['hidden']) && $item['file']->isWebImage();
-            }), 'file');
+            return array_column(array_filter($this->linkedFiles, static fn($item) => empty($item['rel']['hidden']) && $item['file']->isWebImage()), 'file');
         }
 
         /**

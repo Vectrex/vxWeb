@@ -24,7 +24,7 @@
      *
      * @author Gregor Kofler
      *
-     * @version 1.10.0 2026-01-27
+     * @version 1.10.1 2026-12-09
      *
      * @todo compatibility checks on windows systems
      */
@@ -43,7 +43,7 @@
         /**
          * @var FilesystemFolder
          */
-        private FilesystemFolder $filesystemFolder;
+        private readonly FilesystemFolder $filesystemFolder;
 
         /**
          * @var string
@@ -53,14 +53,14 @@
         /**
          * @var string
          */
-        private string $name;
+        private readonly string $name;
 
         /**
          * primary key of metafolder row
          *
          * @var integer
          */
-        private int $id;
+        private readonly int $id;
 
         /**
          * all stored additional data
@@ -83,7 +83,7 @@
          *
          * @var bool
          */
-        private bool $obscureFiles;
+        private readonly bool $obscureFiles;
 
         /**
          * @var MetaFile[]|null
@@ -383,9 +383,7 @@
             $files = $this->getMetaFiles($force);
             return array_filter(
                 $files,
-                static function ($file) {
-                    return $file->isWebImage();
-                }
+                static fn($file) => $file->isWebImage()
             );
         }
 

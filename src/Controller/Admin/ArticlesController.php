@@ -317,7 +317,7 @@ class ArticlesController extends Controller
     {
         try {
             $article = Article::getInstance($this->route->getPathParameter('id'));
-            $fileId = (new ParameterBag(json_decode($this->request->getContent(), true, 512, JSON_THROW_ON_ERROR)))->get('fileId');
+            $fileId = new ParameterBag(json_decode($this->request->getContent(), true, 512, JSON_THROW_ON_ERROR))->get('fileId');
             $file = MetaFile::getInstance(null, $fileId);
         } catch (\Exception) {
             return new JsonResponse(null, Response::HTTP_BAD_REQUEST);
@@ -392,7 +392,7 @@ class ArticlesController extends Controller
     {
         $article = Article::getInstance($this->route->getPathParameter('id'));
 
-        $fileIds = (new ParameterBag(json_decode($this->request->getContent(), true, 512, JSON_THROW_ON_ERROR)))->get('fileIds', []);
+        $fileIds = new ParameterBag(json_decode($this->request->getContent(), true, 512, JSON_THROW_ON_ERROR))->get('fileIds', []);
 
         foreach ($article->getLinkedMetaFiles(true) as $linkedMf) {
             if (!in_array($linkedMf->getId(), $fileIds, true)) {

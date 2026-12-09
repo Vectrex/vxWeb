@@ -27,11 +27,11 @@ class JWTSession
 
         if ($encodedToken) {
             try {
-                (new DotEnvReader(Application::getInstance()->getRootPath() . '.env'))->read();
+                new DotEnvReader(Application::getInstance()->getRootPath() . '.env')->read();
 
                 $jwt = JWT::decode($encodedToken, new Key(getenv('jwtsecret'), 'HS512'));
                 return $jwt->payload ?: false;
-            } catch (\Exception $e) {}
+            } catch (\Exception) {}
         }
         return false;
     }
@@ -44,7 +44,7 @@ class JWTSession
      */
     public static function createToken (): string
     {
-        (new DotEnvReader(Application::getInstance()->getRootPath() . '.env'))->read();
+        new DotEnvReader(Application::getInstance()->getRootPath() . '.env')->read();
         $key = getenv('jwtsecret');
         $issuedAt = new \DateTimeImmutable();
         $expire = $issuedAt->modify('+12 hours')->getTimestamp();
@@ -68,11 +68,11 @@ class JWTSession
      */
     public static function refreshToken ($encodedToken): ?string
     {
-        (new DotEnvReader(Application::getInstance()->getRootPath() . '.env'))->read();
+        new DotEnvReader(Application::getInstance()->getRootPath() . '.env')->read();
 
         $jwt = JWT::decode($encodedToken, new Key(getenv('jwtsecret'), 'HS512'));
 
-        if ($jwt->exp < (new \DateTimeImmutable())->modify('+1 hours')->getTimestamp()) {
+        if ($jwt->exp < new \DateTimeImmutable()->modify('+1 hours')->getTimestamp()) {
             return self::createToken();
         }
 

@@ -21,65 +21,65 @@ use vxPHP\User\UserInterface;
  * A notification for users with a representation in the database
  *
  * @author Gregor Kofler, info@gregorkofler.com
- * @version 0.5.1 2025-01-15
+ * @version 0.5.2 2026-12-09
  */
-class Notification
+class Notification implements \Stringable
 {
     /**
      * the primary key of the stored notification
      *
      * @var integer
      */
-    private int $id;
+    private readonly int $id;
 
     /**
      * the alias name of the notification
      *
      * @var string
      */
-    private string $alias;
+    private readonly string $alias;
 
     /**
      * the subject of the notification
      *
      * @var string|null
      */
-    private ?string $subject;
+    private ?string $subject = null;
 
     /**
      * the message body of the notification
      *
      * @var string|null
      */
-    private ?string $message;
+    private ?string $message = null;
 
     /**
      * description of notification, serves labelling purposes
      *
      * @var string|null
      */
-    private ?string $description;
+    private ?string $description = null;
 
     /**
      * list of attachments which are added to the notification message
      *
      * @var array|null
      */
-    private ?array $attachment;
+    private ?array $attachment = null;
 
     /**
      * signature which is added to the notification message
      *
      * @var string|null
      */
-    private ?string $signature;
+    private ?string $signature = null;
 
     /**
      * the alias of the admin group the notification is tied to
      *
      * @var string|null
      */
-    private ?string $group_alias;
+    private ?string $group_alias = null;
 
     /**
      * flag which indicates whether the notification will be displayed
@@ -87,7 +87,7 @@ class Notification
      *
      * @var int|null
      */
-    private ?int $not_displayed;
+    private ?int $not_displayed = null;
 
     /**
      * the list of users who get notified by the notification
@@ -154,7 +154,7 @@ class Notification
         return property_exists($this, $property);
     }
 
-    public function __toString()
+    public function __toString(): string
     {
         return $this->alias;
     }

@@ -95,7 +95,7 @@ class InstallerController extends Controller
             ];
         }
 
-        $pathsOk = count(array_filter($pathChecks, static function($p) { return $p['writable']; })) === count($paths);
+        $pathsOk = count(array_filter($pathChecks, static fn($p) => $p['writable'])) === count($paths);
 
         return new Response(
             SimpleTemplate::create('installer/installer.php')
@@ -173,7 +173,7 @@ class InstallerController extends Controller
         $connection->exec($dump);
         $connection->commit();
 
-        $hashedPassword = (new PasswordEncrypter())->hashPassword($adminPassword);
+        $hashedPassword = new PasswordEncrypter()->hashPassword($adminPassword);
         $stmt = $connection->prepare('UPDATE admin SET pwd = ? WHERE username = ?');
         $stmt->execute([$hashedPassword, 'admin']);
     }

@@ -9,7 +9,7 @@
      * Mapper class for page revisions, stored in table `revisions`
      *
      * @author Gregor Kofler
-     * @version 0.6.2 2026-11-11
+     * @version 0.6.3 2026-12-09
      *
      * @todo retrieve and save locale
      * @todo attribute sanitation
@@ -30,12 +30,6 @@
          * @var int|null
          */
         private ?int $id = null;
-
-        /**
-         * parent page object
-         * @var Page
-         */
-        private Page $page;
 
         /**
          * user id which authored/updated this revision
@@ -267,9 +261,13 @@
          *
          * @param Page $page
          */
-        public function __construct(Page $page)
+        public function __construct(
+            /**
+             * parent page object
+             */
+            private readonly Page $page
+        )
         {
-            $this->page = $page;
         }
 
         /**
@@ -349,9 +347,7 @@
                 throw new PageException('Cannot save a previously saved revision.');
             }
 
-            if (is_null($this->firstCreated)) {
-                $this->firstCreated = new \DateTime();
-            }
+            $this->firstCreated ??= new \DateTime();
 
             $toSave = [];
 

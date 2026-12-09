@@ -24,7 +24,7 @@ class FormController extends Controller
     {
         $form = $this->generateForm();
 
-        $formTpl = (new SimpleTemplate())->setRawContents($form->render());
+        $formTpl = new SimpleTemplate()->setRawContents($form->render());
         $tpl = new SimpleTemplate('sample/layout.php');
         $tpl->insertTemplateAt($formTpl, 'content_block');
 
@@ -35,7 +35,7 @@ class FormController extends Controller
     protected function includeForm()
     {
         return new Response(
-            (new SimpleTemplate())
+            new SimpleTemplate()
                 ->setRawContents('<div class="hero bg-secondary px-2">' . $this->generateForm()->render() . '</div>')
                 ->display()
         );
@@ -58,16 +58,16 @@ EOD;
           </label>
 EOD;
 
-        $optionTemplate = (new SimpleTemplate())->setRawContents($optionTpl);
-        $checkboxTemplate = (new SimpleTemplate())->setRawContents($checkboxTpl);
+        $optionTemplate = new SimpleTemplate()->setRawContents($optionTpl);
+        $checkboxTemplate = new SimpleTemplate()->setRawContents($checkboxTpl);
 
-        $input = (new InputElement('input_element'))
+        $input = new InputElement('input_element')
             ->setLabel(new LabelElement('Enter your new identity'))
         ;
-        $password = (new PasswordInputElement('password_element'))
+        $password = new PasswordInputElement('password_element')
             ->setLabel(new LabelElement('Enter your secret passphrase'))
         ;
-        $checkbox = (new CheckboxElement('checkbox_element'))
+        $checkbox = new CheckboxElement('checkbox_element')
             ->setLabel(new LabelElement('Do you have a licence to kill?'))
             ->setAttribute('id', 'form-checkbox')
             ->setSimpleTemplate($checkboxTemplate)
@@ -76,27 +76,27 @@ EOD;
         $radio = new RadioElement('radio_element');
 
         foreach(['ppk' => 'Walther PPK', 'b' => 'Beretta 418', 'p99' => 'Walther P99'] as $key => $value) {
-            $radio->appendOption((new RadioOptionElement($key, new LabelElement($value)))->setSimpleTemplate($optionTemplate));
+            $radio->appendOption(new RadioOptionElement($key, new LabelElement($value))->setSimpleTemplate($optionTemplate));
         }
 
-        $button = (new ButtonElement('submit', null, 'submit'))
+        $button = new ButtonElement('submit', null, 'submit')
             ->setInnerHTML('Enroll me to MI6')
         ;
 
-        $textarea = (new TextareaElement('textarea_element'))
+        $textarea = new TextareaElement('textarea_element')
             ->setLabel(new LabelElement('Describe your abilities'))
         ;
 
-        $select = (new SelectElement('select_element'))
+        $select = new SelectElement('select_element')
             ->setLabel(new LabelElement('Pick a companion'))
-            ->appendOption((new SelectOptionElement('0', 'Must be a girl...'))->setAttribute('disabled', 'disabled'))
+            ->appendOption(new SelectOptionElement('0', 'Must be a girl...')->setAttribute('disabled', 'disabled'))
         ;
 
         foreach(['1' => 'Ursula Andress', '2' => 'Honor Blackman', '3' => 'Diana Rigg', '4' => 'Barbara Bach', '5' => 'Eva Green'] as $key => $value) {
             $select->appendOption(new SelectOptionElement($key, $value));
         }
 
-        $multipleSelect = (new MultipleSelectElement('multiple_select_element'))
+        $multipleSelect = new MultipleSelectElement('multiple_select_element')
             ->createOptions(['1' => 'Sean Connery', '2' => 'George Lazenby', '3' => 'Roger Moore', '4' => 'Timothy Dalton', '5' => 'Pierce Brosnan', '6' => 'Daniel Craig'])
             ->setLabel(new LabelElement('Pick your Bonds'))
         ;
@@ -117,7 +117,7 @@ EOD;
         $inputs = [];
 
         for ($i = 1; $i <= 3; ++$i) {
-            $inputs[] = (new InputElement('input_array'))->setLabel(new LabelElement('henchman ' . $i));
+            $inputs[] = new InputElement('input_array')->setLabel(new LabelElement('henchman ' . $i));
         }
 
         $form->addElementArray($inputs);
