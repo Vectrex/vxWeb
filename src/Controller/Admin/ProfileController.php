@@ -33,7 +33,7 @@ class ProfileController extends Controller
 
         $notifications = array_filter(
             Notification::getAvailableNotifications($admin->getRoles()[0]->getRoleName()),
-            static fn($notification) => !$notification->not_displayed
+            static fn(Notification $notification) => !$notification->not_displayed
         );
 
         $notified = [];
@@ -49,14 +49,12 @@ class ProfileController extends Controller
                 'username' => $admin->getUsername(),
                 'email' => $admin->getAttribute('email'),
                 'name' => $admin->getAttribute('name'),
+                'twoFactorEnabled' => $admin->getAttribute('two_factor_enabled') === '1',
                 'misc' => $admin->getAttribute('misc') ? json_decode($admin->getAttribute('misc'), true, 512, JSON_THROW_ON_ERROR) : null,
                 'notifications' => $notified,
             ],
             'notifications' => array_values(
-                array_map(static fn ($notfication) => [
-
-                    /* @var Notification $notification */
-
+                array_map(static fn (Notification $notfication) => [
                         'alias' => $notfication->alias,
                         'label' => $notfication->description,
                         'id' => $notfication->id

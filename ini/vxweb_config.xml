@@ -8,6 +8,11 @@
 		<route id="request_password" path="request-password" controller="admin/requestPassword" request_methods="PUT" />
 		<route id="set_password" path="set-password/{hash=}" controller="admin/setPassword" request_methods="PUT" />
 
+		<route id="2fa_setup" path="2fa/setup" method="setup" controller="twoFactorAuth" request_methods="POST" auth="privileged" />
+		<route id="2fa_enable" path="2fa/enable" method="enable" controller="twoFactorAuth" request_methods="POST" auth="privileged" />
+		<route id="2fa_verify" path="2fa/verify" method="verify" controller="twoFactorAuth" request_methods="POST" auth="privileged" />
+		<route id="2fa_disable" path="2fa/disable" method="disable" controller="twoFactorAuth" request_methods="POST" auth="privileged" />
+
 		<route id="profile_get" path="profile" controller="admin/profile" auth="observe_row" method="get" request_methods="GET" />
 		<route id="profile_update" path="profile" controller="admin/profile" auth="observe_row" method="update" request_methods="PUT" />
 

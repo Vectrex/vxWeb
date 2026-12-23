@@ -26,7 +26,8 @@
     "ext-mbstring": "*",
     "vectrex/vxphp": "dev-master",
     "firebase/php-jwt": "^v7.3.0",
-    "ivopetkov/html5-dom-document-php": "v2.11.0"
+    "ivopetkov/html5-dom-document-php": "v2.11.0",
+    "jiripudil/otp": "^2.0.0"
   },
   "require-dev": {
     "rector/rector": "^2.9.4"

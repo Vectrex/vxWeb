@@ -119,6 +119,8 @@ CREATE TABLE "admin" (
 "email" varchar(256) COLLATE "default" DEFAULT NULL::character varying,
 "username" varchar(256) COLLATE "default" DEFAULT NULL::character varying,
 "pwd" varchar(256) COLLATE "default" DEFAULT NULL::character varying,
+"secret" varchar(256) COLLATE "default" DEFAULT NULL::character varying,
+"two_factor_enabled" int1,
 "misc_data" varchar(510) COLLATE "default" DEFAULT NULL::character varying,
 "table_access" varchar(128) COLLATE "default" DEFAULT NULL::character varying,
 "row_access" varchar(128) COLLATE "default" DEFAULT NULL::character varying,
@@ -133,7 +135,7 @@ WITH (OIDS=FALSE);
 -- ----------------------------
 DROP TABLE IF EXISTS "admin_notifications";
 CREATE TABLE "admin_notifications" (
-"adminid" int4 NOT NULL,
+"adminid" int 4 NOT NULL,
 "notificationsid" int4 NOT NULL,
 "lastupdated" timestamp(6),
 "firstcreated" timestamp(6)

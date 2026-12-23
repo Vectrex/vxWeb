@@ -67,11 +67,13 @@ class LoginController extends Controller
 
             $app->getVxPDO()->updateRecord('admin', ['username' => $admin->getUsername()], ['last_login' => new DateTime()->format('Y-m-d H:i:s')]);
 
+            $hasTwoFactorEnabled = $admin->getAttribute('two_factor_enabled') === '1';
             return new JsonResponse([
-                'bearerToken' => JWTSession::createToken(),
+                'bearerToken' => $hasTwoFactorEnabled ? null : JWTSession::createToken(),
                 'user' => [
                     'username' => $admin->getUsername(),
                     'email' => $admin->getAttribute('email'),
+                    'twoFactorEnabled' => $hasTwoFactorEnabled,
                     'roles' => $roles
                 ]
             ]);
