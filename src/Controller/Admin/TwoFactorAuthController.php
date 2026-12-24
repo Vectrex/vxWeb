@@ -29,10 +29,10 @@
             $otpType = new TimeBasedOTP(clock: new Clock());
             $otp = new OTP(getenv('OTP_ISSUER') ?? self::OTP_ISSUER, $otpType);
             $secret = $otp->generateSecret();
-            $account = new SimpleAccountDescriptor($user->getAttribute('email'), $secret);
+            $account = new SimpleAccountDescriptor($user->getUsername(), $secret);
             $uri = $otp->getProvisioningUri($account, 6);
 
-            Application::getInstance()->getVxPDO()->updateRecord('admin', ['email' => $user->getAttribute('email')], ['secret' => $account->getSecret()->asBase32()]);
+            Application::getInstance()->getVxPDO()->updateRecord('admin', ['username' => $user->getUsername()], ['secret' => $account->getSecret()->asBase32()]);
 
             // refresh session user with new secret
 
@@ -55,7 +55,7 @@
 
                 // user instance does not provide password, id or secret
 
-                $row = $pdo->doPreparedQuery('SELECT * FROM admin WHERE email = ?', [$user->getAttribute('email')])->current();
+                $row = $pdo->doPreparedQuery('SELECT * FROM admin WHERE username = ?', [$user->getUsername()])->current();
                 if (!$row) {
                     return new JsonResponse(['success' => false, 'message' => 'Datensatz nicht gefunden.'], Response::HTTP_NOT_FOUND);
                 }
@@ -63,13 +63,13 @@
                     return new JsonResponse(['success' => false, 'message' => 'Secret nicht gesetzt.']);
                 }
 
-                $account = new SimpleAccountDescriptor($user->getAttribute('email'), Secret::fromBase32($row['secret']));
+                $account = new SimpleAccountDescriptor($user->getUsername(), Secret::fromBase32($row['secret']));
                 $otp = new OTP(self::OTP_ISSUER, $otpType);
                 $success = $otp->verify($account, $request->get('code'));
                 if (!$success) {
                     return new JsonResponse(['success' => false, 'message' => 'Falscher Code.'], Response::HTTP_FORBIDDEN);
                 }
-                $result = $pdo->updateRecord('admin', ['email' => $user->getAttribute('email')], ['two_factor_enabled' => 1]);
+                $result = $pdo->updateRecord('admin', ['username' => $user->getUsername()], ['two_factor_enabled' => 1]);
                 if (!$result) {
                     return new JsonResponse(['success' => false, 'message' => 'Admin-Datensatz nicht gefunden.'], Response::HTTP_NOT_FOUND);
                 }
