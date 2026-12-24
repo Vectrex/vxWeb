@@ -25,7 +25,7 @@ use vxPHP\User\SimpleSessionUserProvider;
  * session after initialization
  *
  * @author Gregor Kofler, info@gregorkofler.com
- * @version 0.5.5, 2026-12-09
+ * @version 0.5.6, 2026-12-24
  *
  */
 class SessionUserProvider extends SimpleSessionUserProvider
@@ -56,7 +56,7 @@ class SessionUserProvider extends SimpleSessionUserProvider
             throw new UserException(sprintf("User '%s' no longer exists.", $user->getUsername()));
         }
 
-        $attrs = array_diff_key($u, array_flip(array_diff(Application::getInstance()->getVxPDO()->getColumnNames('admin'), ['username', 'pwd', 'adminid', 'secret'])));
+        $attrs = array_intersect_key($u, array_flip(array_diff(Application::getInstance()->getVxPDO()->getColumnNames('admin'), ['username', 'pwd', 'adminid', 'secret'])));
         $user
             ->setHashedPassword($u['pwd'])
             ->setRoles([new Role($u['group_alias'])])
@@ -130,7 +130,7 @@ class SessionUserProvider extends SimpleSessionUserProvider
      */
     private function createUser(array $row): SessionUser
     {
-        $attrs = array_diff_key($row, array_flip(array_diff(Application::getInstance()->getVxPDO()->getColumnNames('admin'), ['username', 'pwd', 'adminid', 'secret'])));
+        $attrs = array_intersect_key($row, array_flip(array_diff(Application::getInstance()->getVxPDO()->getColumnNames('admin'), ['username', 'pwd', 'adminid', 'secret'])));
         return new SessionUser(
             $row['username'],
             $row['pwd'],
