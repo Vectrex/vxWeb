@@ -27,7 +27,7 @@
         {
             $user = Application::getInstance()->getCurrentUser();
             $otpType = new TimeBasedOTP(clock: new Clock());
-            $otp = new OTP(getenv('OTP_ISSUER') ?? self::OTP_ISSUER, $otpType);
+            $otp = new OTP(getenv('OTP_ISSUER') ?: self::OTP_ISSUER, $otpType);
             $secret = $otp->generateSecret();
             $account = new SimpleAccountDescriptor($user->getUsername(), $secret);
             $uri = $otp->getProvisioningUri($account, 6);
@@ -64,7 +64,7 @@
                 }
 
                 $account = new SimpleAccountDescriptor($user->getUsername(), Secret::fromBase32($row['secret']));
-                $otp = new OTP(self::OTP_ISSUER, $otpType);
+                $otp = new OTP(getenv('OTP_ISSUER') ?: self::OTP_ISSUER, $otpType);
                 $success = $otp->verify($account, $request->get('code'));
                 if (!$success) {
                     return new JsonResponse(['success' => false, 'message' => 'Falscher Code.'], Response::HTTP_FORBIDDEN);
