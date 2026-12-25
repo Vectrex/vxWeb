@@ -26,8 +26,7 @@
         protected function setup (): JsonResponse
         {
             $user = Application::getInstance()->getCurrentUser();
-            $otpType = new TimeBasedOTP(clock: new Clock());
-            $otp = new OTP(getenv('OTP_ISSUER') ?: self::OTP_ISSUER, $otpType);
+            $otp = new OTP(getenv('OTP_ISSUER') ?: self::OTP_ISSUER, new TimeBasedOTP(clock: new Clock(), tolerance: 0));
             $secret = $otp->generateSecret();
             $account = new SimpleAccountDescriptor($user->getUsername(), $secret);
             $uri = $otp->getProvisioningUri($account, 6);
@@ -49,7 +48,6 @@
         {
             try {
                 $request = new ParameterBag(json_decode($this->request->getContent(), true, 512, JSON_THROW_ON_ERROR));
-                $otpType = new TimeBasedOTP(clock: new Clock());
                 $user = Application::getInstance()->getCurrentUser();
                 $pdo = Application::getInstance()->getVxPDO();
 
@@ -64,9 +62,8 @@
                 }
 
                 $account = new SimpleAccountDescriptor($user->getUsername(), Secret::fromBase32($row['secret']));
-                $otp = new OTP(getenv('OTP_ISSUER') ?: self::OTP_ISSUER, $otpType);
-                $success = $otp->verify($account, $request->get('code'));
-                if (!$success) {
+                $otp = new OTP(getenv('OTP_ISSUER') ?: self::OTP_ISSUER, new TimeBasedOTP(clock: new Clock(), tolerance: 0));
+                if (!$otp->verify($account, $request->get('code'))) {
                     return new JsonResponse(['success' => false, 'message' => 'Falscher Code.'], Response::HTTP_FORBIDDEN);
                 }
                 $result = $pdo->updateRecord('admin', ['username' => $user->getUsername()], ['two_factor_enabled' => 1]);
@@ -95,7 +92,7 @@
 
                 // user instance does not provide password, id or secret
 
-                $row = $pdo->doPreparedQuery('SELECT * FROM admin WHERE email = ?', [$user->getAttribute('email')])->current();
+                $row = $pdo->doPreparedQuery('SELECT * FROM admin WHERE username = ?', [$user->getUsername()])->current();
                 if (!$row) {
                     return new JsonResponse(['success' => false, 'message' => 'Datensatz nicht gefunden.'], Response::HTTP_NOT_FOUND);
                 }
@@ -122,19 +119,15 @@
         {
             try {
                 $request = new ParameterBag(json_decode($this->request->getContent(), true, 512, JSON_THROW_ON_ERROR));
-                $email = $request->get('email', '');
+                $username = $request->get('username', '');
 
                 // since the request without a previous bearer token erased the current session, we need to re-instance the user
 
-                $admin = new SessionUserProvider()->instanceUserByEmail($email)->setAuthenticated(true);
-                $row = Application::getInstance()->getVxPDO()->doPreparedQuery("SELECT * FROM admin WHERE email = ?", [$email])->current();
-                $account = new SimpleAccountDescriptor(accountName: $admin->getAttribute('email'), secret: Secret::fromBase32($row['secret']));
-                $otp = new OTP(
-                    self::OTP_ISSUER,
-                    new TimeBasedOTP(clock: new Clock(), tolerance: 0)
-                );
-                $success = $otp->verify(account: $account, oneTimePassword: $request->get('code'));
-                if ($success) {
+                $admin = new SessionUserProvider()->instanceUserByUsername($username)->setAuthenticated(true);
+                $account = new SimpleAccountDescriptor(accountName: $admin->getUsername(), secret: Secret::fromBase32($admin->getAttribute('secret')));
+                $otp = new OTP(getenv('OTP_ISSUER') ?: self::OTP_ISSUER, new TimeBasedOTP(clock: new Clock(), tolerance: 0));
+
+                if ($otp->verify(account: $account, oneTimePassword: $request->get('code'))) {
                     return new JsonResponse(['success' => true, 'bearerToken' => JWTSession::createToken()]);
                 }
                 return new JsonResponse(['success' => false, 'message' => 'Ungültiger OTP Code.']);
