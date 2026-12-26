@@ -64,7 +64,7 @@
                 $account = new SimpleAccountDescriptor($user->getUsername(), Secret::fromBase32($row['secret']));
                 $otp = new OTP(getenv('OTP_ISSUER') ?: self::OTP_ISSUER, new TimeBasedOTP(clock: new Clock(), tolerance: 0));
                 if (!$otp->verify($account, $request->get('code'))) {
-                    return new JsonResponse(['success' => false, 'message' => 'Falscher Code.'], Response::HTTP_FORBIDDEN);
+                    return new JsonResponse(['success' => false, 'message' => 'Falscher Code.']);
                 }
                 $result = $pdo->updateRecord('admin', ['username' => $user->getUsername()], ['two_factor_enabled' => 1]);
                 if (!$result) {
@@ -124,7 +124,7 @@
                 // since the request without a previous bearer token erased the current session, we need to re-instance the user
 
                 $admin = new SessionUserProvider()->instanceUserByUsername($username)->setAuthenticated(true);
-                $row = Application::getInstance()->getVxPDO()->doPreparedQuery("SELECT * FROM admin WHERE username = ?", $username)->current();
+                $row = Application::getInstance()->getVxPDO()->doPreparedQuery("SELECT * FROM admin WHERE username = ?", [$username])->current();
                 $account = new SimpleAccountDescriptor(accountName: $admin->getUsername(), secret: Secret::fromBase32($row['secret']));
                 $otp = new OTP(getenv('OTP_ISSUER') ?: self::OTP_ISSUER, new TimeBasedOTP(clock: new Clock(), tolerance: 0));
 
