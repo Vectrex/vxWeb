@@ -100,7 +100,7 @@
                     return new JsonResponse(['success' => false, 'message' => '2-Faktor-Authentifizierung nicht aktiviert.']);
                 }
 
-                $pdo->updateRecord('admin', ['email' => $user->getAttribute('email')], ['two_factor_enabled' => null, 'secret' => null]);
+                $pdo->updateRecord('admin', $row['adminid'], ['two_factor_enabled' => null, 'secret' => null]);
                 new SessionUserProvider()->refreshUser($user);
                 return new JsonResponse(['success' => true, 'message' => '2-Faktor Authentifizierung deaktiviert.', 'twoFactorEnabled' => false]);
             }
@@ -124,7 +124,8 @@
                 // since the request without a previous bearer token erased the current session, we need to re-instance the user
 
                 $admin = new SessionUserProvider()->instanceUserByUsername($username)->setAuthenticated(true);
-                $account = new SimpleAccountDescriptor(accountName: $admin->getUsername(), secret: Secret::fromBase32($admin->getAttribute('secret')));
+                $row = Application::getInstance()->getVxPDO()->doPreparedQuery("SELECT * FROM admin WHERE username = ?", $username)->current();
+                $account = new SimpleAccountDescriptor(accountName: $admin->getUsername(), secret: Secret::fromBase32($row['secret']));
                 $otp = new OTP(getenv('OTP_ISSUER') ?: self::OTP_ISSUER, new TimeBasedOTP(clock: new Clock(), tolerance: 0));
 
                 if ($otp->verify(account: $account, oneTimePassword: $request->get('code'))) {
