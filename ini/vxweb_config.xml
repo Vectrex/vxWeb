@@ -10,7 +10,7 @@
 
 		<route id="2fa_setup" path="2fa/setup" method="setup" controller="admin/twoFactorAuth" request_methods="POST" auth="privileged" />
 		<route id="2fa_enable" path="2fa/enable" method="enable" controller="admin/twoFactorAuth" request_methods="POST" auth="privileged" />
-		<route id="2fa_verify" path="2fa/verify" method="verify" controller="admin/twoFactorAuth" request_methods="POST" auth="privileged" />
+		<route id="2fa_verify" path="2fa/verify" method="verify" controller="admin/twoFactorAuth" request_methods="POST" />
 		<route id="2fa_disable" path="2fa/disable" method="disable" controller="admin/twoFactorAuth" request_methods="POST" auth="privileged" />
 
 		<route id="profile_get" path="profile" controller="admin/profile" auth="observe_row" method="get" request_methods="GET" />
