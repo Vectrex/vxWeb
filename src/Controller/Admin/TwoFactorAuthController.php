@@ -64,7 +64,7 @@
                 $account = new SimpleAccountDescriptor($user->getUsername(), Secret::fromBase32($row['secret']));
                 $otp = new OTP(getenv('OTP_ISSUER') ?: self::OTP_ISSUER, new TimeBasedOTP(clock: new Clock(), tolerance: 0));
                 if (!$otp->verify($account, $request->get('code'))) {
-                    return new JsonResponse(['success' => false, 'message' => 'Falscher Code.']);
+                    return new JsonResponse(['success' => false, 'message' => 'Ungültiger Code.']);
                 }
                 $result = $pdo->updateRecord('admin', ['username' => $user->getUsername()], ['two_factor_enabled' => 1]);
                 if (!$result) {
@@ -126,7 +126,7 @@
                 $admin = new SessionUserProvider()->instanceUserByUsername($username)->setAuthenticated(true);
                 $row = Application::getInstance()->getVxPDO()->doPreparedQuery("SELECT * FROM admin WHERE username = ?", [$username])->current();
                 $account = new SimpleAccountDescriptor(accountName: $admin->getUsername(), secret: Secret::fromBase32($row['secret']));
-                $otp = new OTP(getenv('OTP_ISSUER') ?: self::OTP_ISSUER, new TimeBasedOTP(clock: new Clock(), tolerance: 0));
+                $otp = new OTP(getenv('OTP_ISSUER') ?: self::OTP_ISSUER, new TimeBasedOTP(clock: new Clock()));
 
                 if ($otp->verify(account: $account, oneTimePassword: $request->get('code'))) {
                     return new JsonResponse(['success' => true, 'bearerToken' => JWTSession::createToken()]);
